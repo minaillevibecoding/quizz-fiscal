@@ -9,13 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4ebdd,#1b130d);--card:light-dark(#fffaf1,#271c14);--sand:light-dark(#eadcc6,#33261b);
---ink:light-dark(#2f1e12,#f3e7d4);--mute:light-dark(#7a6250,#bfa98f);
---brown:light-dark(#6b4226,#c89366);--deep:#4a2c18;--cara:light-dark(#c47f3a,#e0a160);--line:light-dark(#e2d2bb,#3d2e22);
---ok:light-dark(#3d7a4a,#7ccf8c);--okbg:light-dark(#e4f0dc,#1e3222);--ko:light-dark(#b23a2e,#ff8a7a);--kobg:light-dark(#f8e1da,#3b1d17);
---sh:0 10px 30px -12px light-dark(rgba(74,44,24,.35),rgba(0,0,0,.6))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f4ebdd;--card:#fffaf1;--sand:#eadcc6;--ink:#2f1e12;--mute:#7a6250;--brown:#6b4226;--cara:#c47f3a;--line:#e2d2bb;--ok:#3d7a4a;--okbg:#e4f0dc;--ko:#b23a2e;--kobg:#f8e1da;--deep:#4a2c18;--sh:0 10px 30px -12px rgba(74,44,24,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b130d;--card:#271c14;--sand:#33261b;--ink:#f3e7d4;--mute:#bfa98f;--brown:#c89366;--cara:#e0a160;--line:#3d2e22;--ok:#7ccf8c;--okbg:#1e3222;--ko:#ff8a7a;--kobg:#3b1d17;--sh:0 10px 30px -12px rgba(0,0,0,.6)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b130d;--card:#271c14;--sand:#33261b;--ink:#f3e7d4;--mute:#bfa98f;--brown:#c89366;--cara:#e0a160;--line:#3d2e22;--ok:#7ccf8c;--okbg:#1e3222;--ko:#ff8a7a;--kobg:#3b1d17;--sh:0 10px 30px -12px rgba(0,0,0,.6)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -530,7 +526,7 @@ function chips(){
   $("go").disabled=!pool.length;$("errs").disabled=!nb;
   
 }
-function show(id){for(const s of ["home","quiz","res"])$(s).hidden=s!=id;window.scrollTo(0,0)}
+function show(id){for(const s of ["home","quiz","res"])$(s).hidden=s!=id;try{window.scrollTo(0,0)}catch(e){}}
 function start(list){
   if(!list.length)return;
   run={list:list.map(x=>({id:x.id,ord:x.k=="v"?[0,1]:shuf(x.o.map((_,i)=>i))})),i:0,res:[],picked:new Set(),done:false};
@@ -574,7 +570,7 @@ function check(){
   $("act").focus();
 }
 function next(){
-  if(run.i+1<run.list.length){run.i++;run.picked=new Set();run.done=false;draw();window.scrollTo(0,0)}else results();
+  if(run.i+1<run.list.length){run.i++;run.picked=new Set();run.done=false;draw();try{window.scrollTo(0,0)}catch(e){}}else results();
 }
 function results(){
   show("res");stats();
