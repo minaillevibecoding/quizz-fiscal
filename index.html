@@ -89,6 +89,9 @@ kbd{font:inherit;font-size:13px;background:var(--sand);border-radius:6px;padding
 </style>
 </head>
 <body>
+<script>
+window.addEventListener("error",function(e){var d=document.getElementById("diag");if(d){d.hidden=false;d.textContent="Erreur technique : "+(e.message||e)+" (ligne "+(e.lineno||"?")+"). Envoie une capture de ce message.";}});
+</script>
 <header class="top band">
 <div class="wrap hero">
 <div>
@@ -102,6 +105,8 @@ kbd{font:inherit;font-size:13px;background:var(--sand);border-radius:6px;padding
 <section class="band" id="home">
 <div class="wrap panel">
 <h2>Composer une série</h2>
+<p id="diag" hidden style="background:var(--kobg);color:var(--ko);padding:12px 16px;border-radius:16px;font-weight:700"></p>
+<noscript><p>JavaScript est désactivé dans ce navigateur : le quiz ne peut pas fonctionner.</p></noscript>
 <p class="lbl">Chapitres</p>
 <div class="chips" id="chaps"></div>
 <p class="lbl">Longueur</p>
@@ -150,7 +155,7 @@ kbd{font:inherit;font-size:13px;background:var(--sand);border-radius:6px;padding
 
 
 <script>
-{
+(function(){
 const CH={n:"Notion d’impôt et sources",m:"Champ matériel de l’IR",t:"Champ territorial de l’IR",b:"BIC et bénéfice imposable",c:"Autres catégories de revenus",g:"Du revenu global à l’impôt",s:"Impôt sur les sociétés"};
 const Q=[];
 const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
@@ -602,8 +607,8 @@ document.addEventListener("keydown",e=>{
   if(e.key=="Enter"){if(document.activeElement&&document.activeElement.classList.contains("opt"))e.preventDefault();if(run.done)next();else if(run.picked.size)check()}
   else if(/^[1-6]$/.test(e.key)){const b=$("qopts").children[+e.key-1];if(b)pick(+b.dataset.o)}
 });
-stats();chips();
-}
+try{stats();chips();}catch(err){var d=document.getElementById("diag");d.hidden=false;d.textContent="Erreur technique : "+err.message+". Envoie une capture de ce message.";}
+})();
 </script>
 </body>
 </html>
